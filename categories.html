@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — ArtisanBook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0d14;--cream:#faf8f3;--gold:#c8963e;--gold-lt:#f0c97a;--rust:#c94a2b;--sage:#3d6b4f;--sky:#2563a8;--surface:#ffffff;--border:#e8e2d9;--muted:#7a7268;--r:12px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+*,a,button{cursor:none!important;}
+#cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.3s,height 0.3s;mix-blend-mode:multiply;}
+#cursor-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all 0.18s ease;opacity:0.6;}
+nav{position:sticky;top:0;z-index:500;background:rgba(250,248,243,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.6rem;color:var(--ink);text-decoration:none;letter-spacing:-0.02em;}
+.nav-logo em{font-style:normal;color:var(--gold);}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.9rem;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);}
+.nav-cta{background:var(--ink);color:var(--cream)!important;padding:0.6rem 1.5rem;border-radius:40px;font-weight:600!important;font-size:0.85rem!important;transition:background 0.2s!important;}
+.nav-cta:hover{background:var(--gold)!important;color:var(--ink)!important;}
+
+/* PAGE HERO */
+.page-hero{background:var(--ink);color:var(--cream);padding:6rem 2.5rem 5rem;text-align:center;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(200,150,62,0.15) 0%,transparent 70%);}
+.ph-eyebrow{display:inline-block;color:var(--gold-lt);font-size:0.72rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem;background:rgba(200,150,62,0.1);border:1px solid rgba(200,150,62,0.25);padding:0.35rem 1rem;border-radius:40px;}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;margin-bottom:1rem;letter-spacing:-0.03em;}
+.page-hero h1 em{font-style:italic;color:var(--gold);}
+.page-hero p{color:rgba(255,255,255,0.55);font-size:1.05rem;max-width:540px;margin:0 auto;line-height:1.75;}
+.breadcrumb{display:flex;align-items:center;gap:0.5rem;justify-content:center;margin-top:1.5rem;font-size:0.8rem;color:rgba(255,255,255,0.35);}
+.breadcrumb a{color:var(--gold-lt);text-decoration:none;}
+
+/* CONTENT */
+.content{max-width:1280px;margin:0 auto;padding:5rem 2.5rem;}
+
+/* CATEGORY CARDS BIG */
+.cat-big-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem;margin-bottom:4rem;}
+.cat-big-card{border-radius:24px;overflow:hidden;background:var(--surface);border:1.5px solid var(--border);transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);position:relative;}
+.cat-big-card:hover{transform:translateY(-8px);box-shadow:0 32px 80px rgba(13,13,20,0.12);border-color:var(--gold);}
+.cat-big-img{height:240px;display:flex;align-items:center;justify-content:center;font-size:8rem;position:relative;}
+.cat-big-card.coiff .cat-big-img{background:linear-gradient(145deg,#1e0a16,#4a1428,#2a0e1e);}
+.cat-big-card.meca .cat-big-img{background:linear-gradient(145deg,#080f1e,#0d2040,#081830);}
+.cat-big-card.tail .cat-big-img{background:linear-gradient(145deg,#071a0d,#123820,#081508);}
+.cat-big-body{padding:1.75rem;}
+.cat-big-body h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:0.5rem;}
+.cat-big-body p{color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:1.25rem;}
+.cat-big-meta{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;}
+.cmeta-badge{background:rgba(200,150,62,0.1);color:var(--gold);border:1px solid rgba(200,150,62,0.2);border-radius:20px;padding:0.3rem 0.8rem;font-size:0.75rem;font-weight:700;}
+.cmeta-count{color:var(--muted);font-size:0.82rem;}
+.cat-big-btn{display:inline-flex;align-items:center;gap:0.5rem;background:var(--ink);color:var(--cream);padding:0.75rem 1.5rem;border-radius:40px;font-size:0.88rem;font-weight:600;text-decoration:none;transition:all 0.2s;}
+.cat-big-btn:hover{background:var(--gold);color:var(--ink);}
+
+/* ARTISAN MINI LIST */
+.section-title-sm{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;margin-bottom:0.5rem;}
+.section-lead-sm{color:var(--muted);font-size:0.95rem;margin-bottom:2rem;}
+.artisan-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;}
+.al-card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:1.25rem;display:flex;align-items:center;gap:1rem;transition:all 0.25s;}
+.al-card:hover{border-color:var(--gold);transform:translateX(4px);box-shadow:0 4px 20px rgba(200,150,62,0.1);}
+.al-av{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.al-av.c1{background:linear-gradient(135deg,#1e0a16,#4a1428);}
+.al-av.c2{background:linear-gradient(135deg,#08101e,#0d2040);}
+.al-av.c3{background:linear-gradient(135deg,#071a0d,#123820);}
+.al-name{font-weight:700;font-size:0.9rem;}
+.al-loc{color:var(--muted);font-size:0.78rem;margin-top:0.15rem;}
+.al-stars{color:var(--gold);font-size:0.78rem;margin-top:0.15rem;}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--cream);padding:3rem 2.5rem;text-align:center;}
+.foot-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.4rem;margin-bottom:0.75rem;}
+.foot-logo em{color:var(--gold);}
+footer p{color:rgba(255,255,255,0.35);font-size:0.8rem;margin-bottom:0.5rem;}
+footer a{color:var(--gold);text-decoration:none;}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(13,13,20,0.6);backdrop-filter:blur(12px);z-index:900;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--surface);border-radius:24px;border-top:3px solid var(--gold);padding:2.25rem;width:100%;max-width:480px;position:relative;animation:up 0.3s ease;border:1px solid var(--border);}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-x{position:absolute;top:1.25rem;right:1.25rem;background:var(--cream);border:1px solid var(--border);color:var(--ink);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all 0.2s;}
+.modal-x:hover{background:var(--ink);color:var(--cream);}
+.modal h3{font-family:'Playfair Display',serif;font-weight:900;font-size:1.7rem;margin-bottom:0.3rem;}
+.modal-sub{color:var(--muted);font-size:0.86rem;margin-bottom:1.75rem;}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:0.75rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;}
+.fg input,.fg select{width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:0.75rem 1rem;font-family:'Outfit',sans-serif;font-size:0.9rem;color:var(--ink);outline:none;transition:border-color 0.2s;appearance:none;}
+.fg input:focus,.fg select:focus{border-color:var(--gold);}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.modal-submit{width:100%;background:var(--ink);color:var(--cream);border:none;padding:0.95rem;border-radius:12px;font-family:'Outfit',sans-serif;font-weight:700;font-size:0.95rem;margin-top:0.5rem;transition:all 0.2s;}
+.modal-submit:hover{background:var(--gold);color:#000;}
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--ink);color:var(--cream);border-radius:14px;padding:1rem 1.5rem;display:flex;align-items:center;gap:0.75rem;font-size:0.88rem;font-weight:600;z-index:9997;transform:translateY(100px);opacity:0;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+.toast.show{transform:translateY(0);opacity:1;}
+@media(max-width:768px){.nav-links{display:none;}.cat-big-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-ring"></div>
+<nav>
+  <a href="index.html" class="nav-logo">Artisan<em>Book</em></a>
+  <ul class="nav-links">
+    <li><a href="categories.html" class="active">Services</a></li>
+    <li><a href="salons.html">Artisans</a></li>
+    <li><a href="crm.html">CRM</a></li>
+    <li><a href="countries.html">Pays</a></li>
+    <li><a href="pricing.html">Tarifs</a></li>
+    <li><a href="about.html">Développeur</a></li>
+    <li><a href="#" class="nav-cta" onclick="openModal()">Réserver →</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-eyebrow">Nos Métiers</div>
+  <h1>Tous nos <em>services</em></h1>
+  <p>Coiffeurs, mécaniciens, tailleurs — des artisans certifiés pour chaque besoin, dans 12 pays.</p>
+  <div class="breadcrumb"><a href="index.html">Accueil</a> › Services</div>
+</div>
+
+<div class="content">
+  <div class="cat-big-grid">
+    <div class="cat-big-card coiff">
+      <div class="cat-big-img">💇‍♀️</div>
+      <div class="cat-big-body">
+        <h3>Coiffeurs & Salons de beauté</h3>
+        <p>Coupes, tresses, soins capillaires, nail art… Trouvez votre salon idéal et réservez en quelques secondes avec rappel SMS automatique.</p>
+        <div class="cat-big-meta">
+          <span class="cmeta-badge">✦ Populaire</span>
+          <span class="cmeta-count">18 400 artisans</span>
+        </div>
+        <a href="salons.html" class="cat-big-btn">Voir les salons →</a>
+      </div>
+    </div>
+    <div class="cat-big-card meca">
+      <div class="cat-big-img">🔧</div>
+      <div class="cat-big-body">
+        <h3>Mécaniciens & Garages</h3>
+        <p>Vidange, freins, diagnostic, carrosserie… Des mécaniciens certifiés prêts à intervenir, avec devis en ligne et confirmation instantanée.</p>
+        <div class="cat-big-meta">
+          <span class="cmeta-badge">🔧 Expert</span>
+          <span class="cmeta-count">15 200 artisans</span>
+        </div>
+        <a href="salons.html" class="cat-big-btn">Voir les garages →</a>
+      </div>
+    </div>
+    <div class="cat-big-card tail">
+      <div class="cat-big-img">🪡</div>
+      <div class="cat-big-body">
+        <h3>Tailleurs & Couturiers</h3>
+        <p>Confection sur mesure, retouches, tenues traditionnelles ou modernes. Commandez vos vêtements directement depuis chez vous.</p>
+        <div class="cat-big-meta">
+          <span class="cmeta-badge">🎨 Créatif</span>
+          <span class="cmeta-count">14 600 artisans</span>
+        </div>
+        <a href="salons.html" class="cat-big-btn">Voir les tailleurs →</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title-sm">Artisans disponibles maintenant</h2>
+  <p class="section-lead-sm">En ligne et prêts à vous accueillir aujourd'hui.</p>
+  <div class="artisan-list">
+    <div class="al-card"><div class="al-av c1">💇‍♀️</div><div><div class="al-name">Salon Aminata</div><div class="al-loc">📍 Dakar, Sénégal</div><div class="al-stars">★★★★★ 4.9</div></div></div>
+    <div class="al-card"><div class="al-av c2">🔧</div><div><div class="al-name">Garage Moussa</div><div class="al-loc">📍 Abidjan, Côte d'Ivoire</div><div class="al-stars">★★★★½ 4.7</div></div></div>
+    <div class="al-card"><div class="al-av c3">🪡</div><div><div class="al-name">Atelier Fatoumata</div><div class="al-loc">📍 Lagos, Nigeria</div><div class="al-stars">★★★★★ 5.0</div></div></div>
+    <div class="al-card"><div class="al-av c1">💇‍♀️</div><div><div class="al-name">Beauty House Awa</div><div class="al-loc">📍 Accra, Ghana</div><div class="al-stars">★★★★ 4.6</div></div></div>
+    <div class="al-card"><div class="al-av c2">🔧</div><div><div class="al-name">Auto Expert Karim</div><div class="al-loc">📍 Casablanca, Maroc</div><div class="al-stars">★★★★★ 4.8</div></div></div>
+    <div class="al-card"><div class="al-av c3">🪡</div><div><div class="al-name">Mode Africaine Aïssatou</div><div class="al-loc">📍 Conakry, Guinée</div><div class="al-stars">★★★★½ 4.7</div></div></div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-logo">Artisan<em>Book</em></div>
+  <p>© 2025 ArtisanBook. Conçu avec ❤️ en Afrique.</p>
+  <p>Développé par <a href="about.html">Stéphane Kana</a></p>
+</footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <h3>📅 Nouveau RDV</h3>
+    <p class="modal-sub">Réservez en moins de 2 minutes.</p>
+    <div class="fg"><label>Type de service</label><select><option>💇‍♀️ Coiffeur</option><option>🔧 Mécanicien</option><option>🪡 Tailleur</option></select></div>
+    <div class="fg-row"><div class="fg"><label>Prénom</label><input type="text" placeholder="Awa"></div><div class="fg"><label>Nom</label><input type="text" placeholder="Fall"></div></div>
+    <div class="fg"><label>Téléphone</label><input type="tel" placeholder="+221 77 000 00 00"></div>
+    <div class="fg-row"><div class="fg"><label>Date</label><input type="date"></div><div class="fg"><label>Heure</label><select><option>09h00</option><option>10h30</option><option>14h00</option></select></div></div>
+    <button class="modal-submit" onclick="submitForm()">✅ Confirmer le rendez-vous</button>
+  </div>
+</div>
+<div class="toast" id="toast">🎉 RDV confirmé ! SMS envoyé.</div>
+
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
+document.querySelectorAll('button,a,.al-card,.cat-big-card').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';});el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';});});
+function openModal(){document.getElementById('modal').classList.add('open');}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeModal();});
+function submitForm(){closeModal();const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);}
+const di=document.querySelector('input[type="date"]');if(di){const d=new Date();d.setDate(d.getDate()+1);di.valueAsDate=d;}
+</script>
+</body>
+</html>

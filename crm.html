@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM — ArtisanBook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0d14;--cream:#faf8f3;--gold:#c8963e;--gold-lt:#f0c97a;--rust:#c94a2b;--sage:#3d6b4f;--surface:#ffffff;--border:#e8e2d9;--muted:#7a7268;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+*,a,button{cursor:none!important;}
+#cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.3s,height 0.3s;mix-blend-mode:multiply;}
+#cursor-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all 0.18s ease;opacity:0.6;}
+nav{position:sticky;top:0;z-index:500;background:rgba(250,248,243,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.6rem;color:var(--ink);text-decoration:none;letter-spacing:-0.02em;}
+.nav-logo em{font-style:normal;color:var(--gold);}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.9rem;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);}
+.nav-cta{background:var(--ink);color:var(--cream)!important;padding:0.6rem 1.5rem;border-radius:40px;font-weight:600!important;font-size:0.85rem!important;}
+.nav-cta:hover{background:var(--gold)!important;color:var(--ink)!important;}
+.page-hero{background:linear-gradient(135deg,#0d0d14 0%,#141421 100%);color:var(--cream);padding:6rem 2.5rem 5rem;text-align:center;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(200,150,62,0.15) 0%,transparent 70%);}
+.ph-eyebrow{display:inline-block;color:var(--gold-lt);font-size:0.72rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem;background:rgba(200,150,62,0.1);border:1px solid rgba(200,150,62,0.25);padding:0.35rem 1rem;border-radius:40px;}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;margin-bottom:1rem;letter-spacing:-0.03em;}
+.page-hero h1 em{font-style:italic;color:var(--gold);}
+.page-hero p{color:rgba(255,255,255,0.55);font-size:1.05rem;max-width:540px;margin:0 auto;line-height:1.75;}
+.breadcrumb{display:flex;align-items:center;gap:0.5rem;justify-content:center;margin-top:1.5rem;font-size:0.8rem;color:rgba(255,255,255,0.35);}
+.breadcrumb a{color:var(--gold-lt);text-decoration:none;}
+.content{max-width:1200px;margin:0 auto;padding:6rem 2.5rem;}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-bottom:5rem;}
+.feat-card{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:2rem;transition:all 0.3s;}
+.feat-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(13,13,20,0.1);border-color:rgba(200,150,62,0.3);}
+.feat-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem;border:1px solid;}
+.fi-g{background:rgba(200,150,62,0.08);border-color:rgba(200,150,62,0.2);}
+.fi-b{background:rgba(106,171,247,0.08);border-color:rgba(106,171,247,0.2);}
+.fi-r{background:rgba(201,74,43,0.08);border-color:rgba(201,74,43,0.2);}
+.fi-s{background:rgba(61,107,79,0.08);border-color:rgba(61,107,79,0.2);}
+.feat-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:0.5rem;}
+.feat-card p{color:var(--muted);font-size:0.88rem;line-height:1.7;}
+.demo-section{background:var(--ink);border-radius:24px;padding:4rem;margin-bottom:5rem;position:relative;overflow:hidden;}
+.demo-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(200,150,62,0.1) 0%,transparent 60%);}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;}
+.demo-text h2{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--cream);margin-bottom:1rem;}
+.demo-text p{color:rgba(255,255,255,0.5);font-size:0.95rem;line-height:1.75;margin-bottom:2rem;}
+.demo-btn{display:inline-flex;align-items:center;gap:0.5rem;background:var(--gold);color:#000;padding:0.9rem 2rem;border-radius:40px;font-size:0.9rem;font-weight:700;text-decoration:none;transition:all 0.2s;}
+.demo-btn:hover{background:var(--gold-lt);transform:translateY(-2px);}
+.crm-screen{background:#1a1a26;border:1px solid rgba(255,255,255,0.08);border-radius:20px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.4);}
+.crm-bar{background:#13131e;padding:0.9rem 1.25rem;display:flex;align-items:center;gap:0.5rem;border-bottom:1px solid rgba(255,255,255,0.05);}
+.d{width:10px;height:10px;border-radius:50%;}
+.dr{background:#ff5f57;}.dy{background:#febc2e;}.dg{background:#28c840;}
+.crm-bar-title{margin-left:auto;font-size:0.75rem;color:rgba(255,255,255,0.35);}
+.crm-body{padding:1.25rem;}
+.crm-search{display:flex;align-items:center;gap:0.6rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:0.6rem 0.9rem;font-size:0.82rem;color:rgba(255,255,255,0.35);margin-bottom:1rem;}
+.cr{display:flex;align-items:center;gap:0.9rem;padding:0.65rem 0.5rem;border-bottom:1px solid rgba(255,255,255,0.05);border-radius:8px;}
+.cr:hover{background:rgba(255,255,255,0.03);}
+.cr-av{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:800;flex-shrink:0;}
+.av1{background:rgba(232,123,181,0.2);color:#e87bb5;}.av2{background:rgba(106,171,247,0.2);color:#6aabf7;}.av3{background:rgba(109,217,138,0.2);color:#6dd98a;}.av4{background:rgba(200,150,62,0.2);color:var(--gold-lt);}
+.cr-name{font-weight:600;font-size:0.86rem;flex:1;color:rgba(255,255,255,0.9);}
+.cr-v{color:rgba(255,255,255,0.3);font-size:0.75rem;}
+.cr-tag{font-size:0.67rem;font-weight:800;padding:0.2rem 0.55rem;border-radius:12px;}
+.t-vip{background:rgba(200,150,62,0.15);color:var(--gold-lt);}.t-new{background:rgba(109,217,138,0.15);color:#6dd98a;}.t-reg{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);}
+footer{background:var(--ink);color:var(--cream);padding:3rem 2.5rem;text-align:center;}
+.foot-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.4rem;margin-bottom:0.75rem;}
+.foot-logo em{color:var(--gold);}
+footer p{color:rgba(255,255,255,0.35);font-size:0.8rem;margin-bottom:0.5rem;}
+footer a{color:var(--gold);text-decoration:none;}
+@media(max-width:768px){.nav-links{display:none;}.demo-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-ring"></div>
+<nav>
+  <a href="index.html" class="nav-logo">Artisan<em>Book</em></a>
+  <ul class="nav-links">
+    <li><a href="categories.html">Services</a></li>
+    <li><a href="salons.html">Artisans</a></li>
+    <li><a href="crm.html" class="active">CRM</a></li>
+    <li><a href="countries.html">Pays</a></li>
+    <li><a href="pricing.html">Tarifs</a></li>
+    <li><a href="about.html">Développeur</a></li>
+    <li><a href="index.html" class="nav-cta">Réserver →</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-eyebrow">Gestion Clients</div>
+  <h1>CRM <em>intégré</em></h1>
+  <p>Gérez tous vos clients, suivez les rendez-vous et automatisez vos rappels SMS depuis un seul tableau de bord.</p>
+  <div class="breadcrumb"><a href="index.html">Accueil</a> › CRM</div>
+</div>
+
+<div class="content">
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-icon fi-g">📊</div><h3>Tableau de bord complet</h3><p>Visualisez vos RDV du jour, votre chiffre d'affaires et vos clients actifs en un coup d'œil.</p></div>
+    <div class="feat-card"><div class="feat-icon fi-b">📱</div><h3>Rappels SMS automatiques</h3><p>Envoyez des rappels personnalisés 24h et 1h avant chaque rendez-vous. Zéro oubli, zéro no-show.</p></div>
+    <div class="feat-card"><div class="feat-icon fi-r">🔔</div><h3>Notifications en temps réel</h3><p>Recevez une alerte dès qu'un client réserve, annule ou modifie un rendez-vous.</p></div>
+    <div class="feat-card"><div class="feat-icon fi-s">👥</div><h3>Historique client</h3><p>Accédez à l'historique complet de chaque client : services, préférences, notes et dépenses totales.</p></div>
+    <div class="feat-card"><div class="feat-icon fi-g">💰</div><h3>Suivi des revenus</h3><p>Analysez vos performances par service, par période et par artisan avec des graphiques clairs.</p></div>
+    <div class="feat-card"><div class="feat-icon fi-b">🌍</div><h3>Multi-pays & Devises</h3><p>Gérez vos clients dans 12 pays avec conversion automatique dans leur devise locale.</p></div>
+  </div>
+
+  <div class="demo-section">
+    <div class="demo-grid">
+      <div class="demo-text">
+        <h2>Votre CRM, toujours dans votre poche</h2>
+        <p>Interface intuitive conçue pour les artisans africains. Pas besoin de formation — démarrez en 5 minutes et gérez votre clientèle comme un pro.</p>
+        <a href="pricing.html" class="demo-btn">Démarrer gratuitement →</a>
+      </div>
+      <div class="crm-screen">
+        <div class="crm-bar"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div><div class="crm-bar-title">ArtisanBook CRM</div></div>
+        <div class="crm-body">
+          <div class="crm-search">🔍 Rechercher un client...</div>
+          <div class="cr"><div class="cr-av av1">AF</div><div class="cr-name">Awa Fall</div><div class="cr-v">Il y a 2h</div><div class="cr-tag t-vip">VIP</div></div>
+          <div class="cr"><div class="cr-av av2">MD</div><div class="cr-name">Moussa Diallo</div><div class="cr-v">Hier</div><div class="cr-tag t-new">Nouveau</div></div>
+          <div class="cr"><div class="cr-av av3">FK</div><div class="cr-name">Fatoumata Koné</div><div class="cr-v">Lun.</div><div class="cr-tag t-reg">Régulier</div></div>
+          <div class="cr"><div class="cr-av av4">BS</div><div class="cr-name">Boubacar Sarr</div><div class="cr-v">Sam.</div><div class="cr-tag t-vip">VIP</div></div>
+          <div class="cr"><div class="cr-av av1">ND</div><div class="cr-name">Ndèye Diop</div><div class="cr-v">Ven.</div><div class="cr-tag t-reg">Régulier</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-logo">Artisan<em>Book</em></div>
+  <p>© 2025 ArtisanBook. Conçu avec ❤️ en Afrique.</p>
+  <p>Développé par <a href="about.html">Stéphane Kana</a></p>
+</footer>
+
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
+document.querySelectorAll('button,a,.feat-card,.cr').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';});el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';});});
+</script>
+</body>
+</html>

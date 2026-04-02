@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pays Couverts — ArtisanBook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0d14;--cream:#faf8f3;--gold:#c8963e;--gold-lt:#f0c97a;--rust:#c94a2b;--sage:#3d6b4f;--sky:#2563a8;--surface:#ffffff;--border:#e8e2d9;--muted:#7a7268;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+*,a,button{cursor:none!important;}
+#cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.3s,height 0.3s;mix-blend-mode:multiply;}
+#cursor-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all 0.18s ease;opacity:0.6;}
+nav{position:sticky;top:0;z-index:500;background:rgba(250,248,243,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.6rem;color:var(--ink);text-decoration:none;letter-spacing:-0.02em;}
+.nav-logo em{font-style:normal;color:var(--gold);}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.9rem;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);}
+.nav-cta{background:var(--ink);color:var(--cream)!important;padding:0.6rem 1.5rem;border-radius:40px;font-weight:600!important;font-size:0.85rem!important;}
+.nav-cta:hover{background:var(--gold)!important;color:var(--ink)!important;}
+.page-hero{background:var(--ink);color:var(--cream);padding:6rem 2.5rem 5rem;text-align:center;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(200,150,62,0.15) 0%,transparent 70%);}
+.ph-eyebrow{display:inline-block;color:var(--gold-lt);font-size:0.72rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem;background:rgba(200,150,62,0.1);border:1px solid rgba(200,150,62,0.25);padding:0.35rem 1rem;border-radius:40px;}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;margin-bottom:1rem;letter-spacing:-0.03em;}
+.page-hero h1 em{font-style:italic;color:var(--gold);}
+.page-hero p{color:rgba(255,255,255,0.55);font-size:1.05rem;max-width:540px;margin:0 auto;line-height:1.75;}
+.breadcrumb{display:flex;align-items:center;gap:0.5rem;justify-content:center;margin-top:1.5rem;font-size:0.8rem;color:rgba(255,255,255,0.35);}
+.breadcrumb a{color:var(--gold-lt);text-decoration:none;}
+
+.content{max-width:1280px;margin:0 auto;padding:5rem 2.5rem;}
+.filter-bar{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:2.5rem;align-items:center;}
+.filter-bar span{font-size:0.85rem;font-weight:600;color:var(--muted);}
+.fbtn{padding:0.45rem 1.1rem;border-radius:20px;border:1.5px solid var(--border);background:transparent;font-family:'Outfit',sans-serif;font-size:0.8rem;font-weight:600;color:var(--muted);transition:all 0.2s;}
+.fbtn:hover,.fbtn.active{background:var(--ink);color:var(--cream);border-color:var(--ink);}
+
+.country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
+.country-card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;transition:all 0.25s;position:relative;overflow:hidden;}
+.country-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);transform:scaleY(0);transition:transform 0.25s;border-radius:0 2px 2px 0;}
+.country-card:hover{border-color:var(--gold);transform:translateX(4px);box-shadow:0 4px 20px rgba(200,150,62,0.1);}
+.country-card:hover::before{transform:scaleY(1);}
+.c-flag{font-size:2.2rem;}
+.c-info{flex:1;}
+.c-name{font-weight:700;font-size:0.95rem;}
+.c-artisans{color:var(--muted);font-size:0.75rem;margin-top:0.15rem;}
+.c-currency{color:var(--gold);font-size:0.75rem;font-weight:600;margin-top:0.1rem;}
+.c-badge{font-size:0.68rem;font-weight:800;padding:0.25rem 0.65rem;border-radius:20px;border:1px solid;white-space:nowrap;}
+.b-mobile{background:rgba(78,205,196,0.1);color:#2a9d8f;border-color:rgba(78,205,196,0.3);}
+.b-card{background:rgba(37,99,168,0.1);color:var(--sky);border-color:rgba(37,99,168,0.3);}
+.b-cash{background:rgba(61,107,79,0.1);color:var(--sage);border-color:rgba(61,107,79,0.3);}
+.b-crypto{background:rgba(200,150,62,0.1);color:var(--gold);border-color:rgba(200,150,62,0.3);}
+
+footer{background:var(--ink);color:var(--cream);padding:3rem 2.5rem;text-align:center;}
+.foot-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.4rem;margin-bottom:0.75rem;}
+.foot-logo em{color:var(--gold);}
+footer p{color:rgba(255,255,255,0.35);font-size:0.8rem;margin-bottom:0.5rem;}
+footer a{color:var(--gold);text-decoration:none;}
+@media(max-width:768px){.nav-links{display:none;}}
+</style>
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-ring"></div>
+<nav>
+  <a href="index.html" class="nav-logo">Artisan<em>Book</em></a>
+  <ul class="nav-links">
+    <li><a href="categories.html">Services</a></li>
+    <li><a href="salons.html">Artisans</a></li>
+    <li><a href="crm.html">CRM</a></li>
+    <li><a href="countries.html" class="active">Pays</a></li>
+    <li><a href="pricing.html">Tarifs</a></li>
+    <li><a href="about.html">Développeur</a></li>
+    <li><a href="index.html" class="nav-cta">Réserver →</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-eyebrow">Présence Mondiale</div>
+  <h1>12 <em>pays</em> couverts</h1>
+  <p>D'Abidjan à Paris, de Lagos à Montréal — ArtisanBook est là où vous êtes.</p>
+  <div class="breadcrumb"><a href="index.html">Accueil</a> › Pays</div>
+</div>
+
+<div class="content">
+  <div class="filter-bar">
+    <span>Région :</span>
+    <button class="fbtn active" onclick="filter('all',this)">🌍 Tous</button>
+    <button class="fbtn" onclick="filter('afrique',this)">🌍 Afrique</button>
+    <button class="fbtn" onclick="filter('europe',this)">🇪🇺 Europe</button>
+    <button class="fbtn" onclick="filter('amerique',this)">🌎 Amériques</button>
+    <button class="fbtn" onclick="filter('moyen-orient',this)">🌐 Moyen-Orient</button>
+  </div>
+  <div class="country-grid" id="cGrid">
+    <div class="country-card" data-r="afrique"><div class="c-flag">🇸🇳</div><div class="c-info"><div class="c-name">Sénégal</div><div class="c-artisans">12 400 artisans</div><div class="c-currency">F CFA (XOF)</div></div><span class="c-badge b-mobile">Mobile Money</span></div>
+    <div class="country-card" data-r="afrique"><div class="c-flag">🇨🇮</div><div class="c-info"><div class="c-name">Côte d'Ivoire</div><div class="c-artisans">9 800 artisans</div><div class="c-currency">F CFA (XOF)</div></div><span class="c-badge b-mobile">Orange Money</span></div>
+    <div class="country-card" data-r="afrique"><div class="c-flag">🇳🇬</div><div class="c-info"><div class="c-name">Nigeria</div><div class="c-artisans">14 200 artisans</div><div class="c-currency">Naira (₦)</div></div><span class="c-badge b-card">Carte</span></div>
+    <div class="country-card" data-r="afrique"><div class="c-flag">🇬🇭</div><div class="c-info"><div class="c-name">Ghana</div><div class="c-artisans">6 500 artisans</div><div class="c-currency">Cedi (₵)</div></div><span class="c-badge b-mobile">MTN MoMo</span></div>
+    <div class="country-card" data-r="afrique"><div class="c-flag">🇲🇦</div><div class="c-info"><div class="c-name">Maroc</div><div class="c-artisans">7 100 artisans</div><div class="c-currency">Dirham (MAD)</div></div><span class="c-badge b-card">Carte</span></div>
+    <div class="country-card" data-r="afrique"><div class="c-flag">🇰🇪</div><div class="c-info"><div class="c-name">Kenya</div><div class="c-artisans">5 900 artisans</div><div class="c-currency">Shilling (KSh)</div></div><span class="c-badge b-mobile">M-Pesa</span></div>
+    <div class="country-card" data-r="europe"><div class="c-flag">🇫🇷</div><div class="c-info"><div class="c-name">France</div><div class="c-artisans">4 200 artisans</div><div class="c-currency">Euro (€)</div></div><span class="c-badge b-card">Carte & Virement</span></div>
+    <div class="country-card" data-r="europe"><div class="c-flag">🇧🇪</div><div class="c-info"><div class="c-name">Belgique</div><div class="c-artisans">1 800 artisans</div><div class="c-currency">Euro (€)</div></div><span class="c-badge b-card">Carte</span></div>
+    <div class="country-card" data-r="amerique"><div class="c-flag">🇨🇦</div><div class="c-info"><div class="c-name">Canada</div><div class="c-artisans">2 400 artisans</div><div class="c-currency">Dollar CAD ($)</div></div><span class="c-badge b-card">Carte</span></div>
+    <div class="country-card" data-r="amerique"><div class="c-flag">🇺🇸</div><div class="c-info"><div class="c-name">États-Unis</div><div class="c-artisans">3 100 artisans</div><div class="c-currency">Dollar USD ($)</div></div><span class="c-badge b-card">Carte</span></div>
+    <div class="country-card" data-r="amerique"><div class="c-flag">🇧🇷</div><div class="c-info"><div class="c-name">Brésil</div><div class="c-artisans">2 600 artisans</div><div class="c-currency">Real (R$)</div></div><span class="c-badge b-cash">PIX / Cash</span></div>
+    <div class="country-card" data-r="moyen-orient"><div class="c-flag">🇦🇪</div><div class="c-info"><div class="c-name">Émirats Arabes Unis</div><div class="c-artisans">1 900 artisans</div><div class="c-currency">Dirham (AED)</div></div><span class="c-badge b-crypto">Crypto & Carte</span></div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-logo">Artisan<em>Book</em></div>
+  <p>© 2025 ArtisanBook. Conçu avec ❤️ en Afrique.</p>
+  <p>Développé par <a href="about.html">Stéphane Kana</a></p>
+</footer>
+
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
+document.querySelectorAll('button,a,.country-card').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';});el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';});});
+function filter(r,btn){document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.country-card').forEach(c=>{c.style.display=(r==='all'||c.dataset.r===r)?'flex':'none';});}
+</script>
+</body>
+</html>

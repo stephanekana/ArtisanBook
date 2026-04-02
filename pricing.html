@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarifs — ArtisanBook</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0d14;--cream:#faf8f3;--gold:#c8963e;--gold-lt:#f0c97a;--rust:#c94a2b;--sage:#3d6b4f;--surface:#ffffff;--border:#e8e2d9;--muted:#7a7268;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+*,a,button{cursor:none!important;}
+#cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.3s,height 0.3s;mix-blend-mode:multiply;}
+#cursor-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all 0.18s ease;opacity:0.6;}
+nav{position:sticky;top:0;z-index:500;background:rgba(250,248,243,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.6rem;color:var(--ink);text-decoration:none;letter-spacing:-0.02em;}
+.nav-logo em{font-style:normal;color:var(--gold);}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.9rem;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);}
+.nav-cta{background:var(--ink);color:var(--cream)!important;padding:0.6rem 1.5rem;border-radius:40px;font-weight:600!important;font-size:0.85rem!important;transition:background 0.2s!important;}
+.nav-cta:hover{background:var(--gold)!important;color:var(--ink)!important;}
+
+.page-hero{background:var(--ink);color:var(--cream);padding:6rem 2.5rem 5rem;text-align:center;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(200,150,62,0.15) 0%,transparent 70%);}
+.ph-eyebrow{display:inline-block;color:var(--gold-lt);font-size:0.72rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem;background:rgba(200,150,62,0.1);border:1px solid rgba(200,150,62,0.25);padding:0.35rem 1rem;border-radius:40px;}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;margin-bottom:1rem;letter-spacing:-0.03em;}
+.page-hero h1 em{font-style:italic;color:var(--gold);}
+.page-hero p{color:rgba(255,255,255,0.55);font-size:1.05rem;max-width:540px;margin:0 auto;line-height:1.75;}
+.breadcrumb{display:flex;align-items:center;gap:0.5rem;justify-content:center;margin-top:1.5rem;font-size:0.8rem;color:rgba(255,255,255,0.35);}
+.breadcrumb a{color:var(--gold-lt);text-decoration:none;}
+
+.content{max-width:1100px;margin:0 auto;padding:6rem 2.5rem;}
+
+/* BILLING TOGGLE */
+.billing-toggle{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:3.5rem;}
+.billing-toggle span{font-size:0.9rem;font-weight:600;color:var(--muted);}
+.billing-toggle span.active{color:var(--ink);}
+.toggle{width:48px;height:26px;background:var(--gold);border-radius:13px;position:relative;}
+.toggle::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;background:white;border-radius:50%;transition:left 0.2s;}
+.save-badge{background:rgba(200,150,62,0.1);color:var(--gold);border:1px solid rgba(200,150,62,0.3);border-radius:20px;padding:0.25rem 0.75rem;font-size:0.75rem;font-weight:700;}
+
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:start;margin-bottom:5rem;}
+.price-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);background:var(--surface);border:1.5px solid var(--border);border-radius:24px;padding:2.25rem;position:relative;transition:all 0.3s;}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(13,13,20,0.1);}
+.price-card.hot{background:var(--ink);border-color:rgba(200,150,62,0.4);transform:scale(1.04);box-shadow:0 0 0 1px rgba(200,150,62,0.3),0 32px 80px rgba(13,13,20,0.2);}
+.price-card.hot:hover{transform:scale(1.04) translateY(-4px);}
+.hot-badge{position:absolute;top:-0.8rem;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;padding:0.25rem 1.1rem;border-radius:20px;font-size:0.7rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap;}
+.plan-n{font-size:0.85rem;font-weight:700;color:var(--muted);margin-bottom:0.75rem;}
+.price-card.hot .plan-n{color:rgba(255,255,255,0.5);}
+.plan-amt{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:900;line-height:1;margin-bottom:0.2rem;}
+.price-card.hot .plan-amt{color:var(--cream);}
+.plan-amt sup{font-size:1.2rem;vertical-align:super;}
+.plan-amt span{font-family:'Outfit',sans-serif;font-size:0.9rem;font-weight:400;color:var(--muted);}
+.price-card.hot .plan-amt span{color:rgba(255,255,255,0.4);}
+.plan-sub{font-size:0.82rem;color:var(--muted);margin-bottom:2rem;}
+.price-card.hot .plan-sub{color:rgba(255,255,255,0.35);}
+.pf{list-style:none;margin-bottom:2rem;}
+.pf li{padding:0.55rem 0;border-bottom:1px solid var(--border);font-size:0.86rem;display:flex;align-items:center;gap:0.55rem;color:var(--muted);}
+.price-card.hot .pf li{border-bottom-color:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);}
+.pf li.on{color:var(--ink);}
+.price-card.hot .pf li.on{color:rgba(255,255,255,0.9);}
+.pf li::before{content:'✓';color:var(--gold);font-weight:900;flex-shrink:0;}
+.pf li.off::before{content:'—';color:rgba(0,0,0,0.2);}
+.price-card.hot .pf li.off::before{color:rgba(255,255,255,0.15);}
+.plan-btn{width:100%;padding:0.9rem;border-radius:12px;font-family:'Outfit',sans-serif;font-weight:700;font-size:0.9rem;border:1.5px solid var(--border);background:transparent;color:var(--muted);transition:all 0.2s;}
+.plan-btn:hover{border-color:var(--gold);color:var(--gold);}
+.price-card.hot .plan-btn{background:var(--gold);color:#000;border-color:var(--gold);}
+.price-card.hot .plan-btn:hover{background:var(--gold-lt);}
+
+/* FAQ */
+.faq-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;margin-bottom:2.5rem;text-align:center;}
+.faq-list{max-width:720px;margin:0 auto;}
+.faq-item{border:1.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:0.75rem;transition:border-color 0.2s;}
+.faq-item:hover{border-color:rgba(200,150,62,0.3);}
+.faq-q{padding:1.25rem 1.5rem;font-weight:600;font-size:0.95rem;display:flex;justify-content:space-between;align-items:center;background:var(--surface);}
+.faq-arrow{color:var(--gold);font-size:1.1rem;transition:transform 0.2s;}
+.faq-a{padding:0 1.5rem 1.25rem;color:var(--muted);font-size:0.88rem;line-height:1.75;background:var(--surface);}
+
+footer{background:var(--ink);color:var(--cream);padding:3rem 2.5rem;text-align:center;}
+.foot-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.4rem;margin-bottom:0.75rem;}
+.foot-logo em{color:var(--gold);}
+footer p{color:rgba(255,255,255,0.35);font-size:0.8rem;margin-bottom:0.5rem;}
+footer a{color:var(--gold);text-decoration:none;}
+@media(max-width:768px){.nav-links{display:none;}.price-grid{grid-template-columns:1fr;}.price-card.hot{transform:none;}}
+</style>
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-ring"></div>
+<nav>
+  <a href="index.html" class="nav-logo">Artisan<em>Book</em></a>
+  <ul class="nav-links">
+    <li><a href="categories.html">Services</a></li>
+    <li><a href="salons.html">Artisans</a></li>
+    <li><a href="crm.html">CRM</a></li>
+    <li><a href="countries.html">Pays</a></li>
+    <li><a href="pricing.html" class="active">Tarifs</a></li>
+    <li><a href="about.html">Développeur</a></li>
+    <li><a href="index.html#" class="nav-cta" onclick="history.back()">Réserver →</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-eyebrow">Tarification</div>
+  <h1>Des <em>tarifs</em> clairs</h1>
+  <p>Commencez gratuitement. Passez à un plan supérieur quand vous êtes prêt.</p>
+  <div class="breadcrumb"><a href="index.html">Accueil</a> › Tarifs</div>
+</div>
+
+<div class="content">
+  <div class="billing-toggle">
+    <span class="active">Mensuel</span>
+    <div class="toggle"></div>
+    <span>Annuel</span>
+    <span class="save-badge">Économisez 20%</span>
+  </div>
+
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="plan-n">DÉMARRAGE</div>
+      <div class="plan-amt"><sup>F</sup>0<span>/mois</span></div>
+      <div class="plan-sub">Idéal pour commencer</div>
+      <ul class="pf">
+        <li class="on">Jusqu'à 30 RDV/mois</li>
+        <li class="on">Profil artisan basique</li>
+        <li class="on">Réservation en ligne</li>
+        <li class="on">1 pays</li>
+        <li class="off">Rappels SMS</li>
+        <li class="off">CRM clients</li>
+        <li class="off">Multi-devises</li>
+        <li class="off">Priorité de visibilité</li>
+      </ul>
+      <button class="plan-btn">Commencer gratuitement</button>
+    </div>
+    <div class="price-card hot">
+      <div class="hot-badge">⭐ Le plus populaire</div>
+      <div class="plan-n">PROFESSIONNEL</div>
+      <div class="plan-amt"><sup>F</sup>9 900<span>/mois</span></div>
+      <div class="plan-sub">Pour les artisans actifs</div>
+      <ul class="pf">
+        <li class="on">RDV illimités</li>
+        <li class="on">Profil premium mis en avant</li>
+        <li class="on">Réservation en ligne</li>
+        <li class="on">12 pays couverts</li>
+        <li class="on">Rappels SMS automatiques</li>
+        <li class="on">CRM clients complet</li>
+        <li class="on">Multi-devises (10 monnaies)</li>
+        <li class="off">API & intégrations</li>
+      </ul>
+      <button class="plan-btn">Choisir ce plan →</button>
+    </div>
+    <div class="price-card">
+      <div class="plan-n">ENTREPRISE</div>
+      <div class="plan-amt"><sup>F</sup>24 900<span>/mois</span></div>
+      <div class="plan-sub">Pour les équipes & franchises</div>
+      <ul class="pf">
+        <li class="on">RDV & comptes illimités</li>
+        <li class="on">Multi-établissements</li>
+        <li class="on">Réservation en ligne</li>
+        <li class="on">Présence mondiale</li>
+        <li class="on">SMS personnalisés & API</li>
+        <li class="on">CRM avancé & rapports</li>
+        <li class="on">Toutes les devises</li>
+        <li class="on">Support dédié 24/7</li>
+      </ul>
+      <button class="plan-btn">Nous contacter</button>
+    </div>
+  </div>
+
+  <h2 class="faq-title">Questions fréquentes</h2>
+  <div class="faq-list">
+    <div class="faq-item"><div class="faq-q">Puis-je changer de plan à tout moment ? <span class="faq-arrow">+</span></div><div class="faq-a">Oui, vous pouvez passer à un plan supérieur ou inférieur à tout moment. La facturation est ajustée automatiquement au prorata.</div></div>
+    <div class="faq-item"><div class="faq-q">Y a-t-il une période d'essai ? <span class="faq-arrow">+</span></div><div class="faq-a">Le plan Démarrage est gratuit sans limite de durée. Les plans payants disposent d'un essai de 14 jours sans carte bancaire requise.</div></div>
+    <div class="faq-item"><div class="faq-q">Quels moyens de paiement acceptez-vous ? <span class="faq-arrow">+</span></div><div class="faq-a">Nous acceptons le Mobile Money (Orange Money, Wave, MTN MoMo), les cartes bancaires internationales et les virements bancaires pour les entreprises.</div></div>
+    <div class="faq-item"><div class="faq-q">Comment fonctionnent les rappels SMS ? <span class="faq-arrow">+</span></div><div class="faq-a">Les SMS sont envoyés automatiquement 24h et 1h avant chaque rendez-vous. Chaque message est personnalisé avec le nom du client et les détails du RDV.</div></div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-logo">Artisan<em>Book</em></div>
+  <p>© 2025 ArtisanBook. Conçu avec ❤️ en Afrique.</p>
+  <p>Développé par <a href="about.html">Stéphane Kana</a></p>
+</footer>
+
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
+document.querySelectorAll('button,a,.price-card,.faq-item').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';});el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';});});
+</script>
+</body>
+</html>
